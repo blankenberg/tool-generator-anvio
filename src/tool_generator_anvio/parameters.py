@@ -1,7 +1,7 @@
 from string import Template as StringTemplate
 from xml.sax.saxutils import quoteattr
 
-from configs import (
+from .configs import (
     DEFAULT_INTERACTIVE_PORT, 
     COLLECTION_UX_FAIL_NOTE_USER, 
     COLLECTION_UX_FAIL_NOTE

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=58", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-generator-anvio"
+version = "0.1.0"
+description = "Generate Galaxy tool wrappers for the anvi'o tool suite."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Blankenberg Lab" }
+]
+dependencies = [
+    "jinja2",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+dev = [
+    "pytest",
+]
+
+[project.scripts]
+tool-generator-anvio = "tool_generator_anvio.generator:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]

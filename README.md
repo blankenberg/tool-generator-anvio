@@ -51,9 +51,29 @@ mv tool-generator-anvio galaxy
 cd galaxy
 ```
 
+### Install the Generator
+
+Install this repository as an editable Python package from the repository root.
+
+```bash
+python -m pip install -e .
+```
+
+For local development and tests, install the test extra.
+
+```bash
+python -m pip install -e ".[test]"
+```
+
 ### Run the Generator
 
 Execute the script. It will scan the parent directories (`../bin` and `../sandbox`) for Python scripts, parse their arguments, and generate the Galaxy XML wrappers.
+
+```bash
+tool-generator-anvio
+```
+
+The legacy script entry point is still available:
 
 ```bash
 python tool-generator-anvio.py
@@ -74,15 +94,25 @@ The core logic relies on the `FakeArg` class. When the generator reads an _anvi'
 1. It temporarily replaces `argparse.ArgumentParser` with `FakeArg`.
 2. It executes the parsing block of the target script.
 3. Instead of parsing command line arguments, `FakeArg` records the defined arguments, flags, types, and help text.
-4. These recorded parameters are matched against `configs.py` and `parameters.py` to determine the correct Galaxy XML representation (e.g. `<param type="data" format="fasta" ... />`).
-5. The final XML is rendered using `templates.py`.
+4. These recorded parameters are matched against `src/tool_generator_anvio/configs.py` and `src/tool_generator_anvio/parameters.py` to determine the correct Galaxy XML representation (e.g. `<param type="data" format="fasta" ... />`).
+5. The final XML is rendered using `src/tool_generator_anvio/templates.py`.
 
 ## Configuration
 
 If you need to modify how tools are generated, you can edit the following files:
 
-- `configs.py`: defines versions, containers, tools to skip, and interactive port settings.
-- `parameters.py`: controls the mapping between `argparse` input types (via `metavar`) and Galaxy tool inputs. If a specific argument is being auto-detected incorrectly (e.g., a file path showing up as a text string), you can add a manual override here.
+- `src/tool_generator_anvio/configs.py`: defines versions, containers, tools to skip, and interactive port settings.
+- `src/tool_generator_anvio/parameters.py`: controls the mapping between `argparse` input types (via `metavar`) and Galaxy tool inputs. If a specific argument is being auto-detected incorrectly (e.g., a file path showing up as a text string), you can add a manual override here.
+
+## Development
+
+Run the test suite with pytest.
+
+```bash
+pytest
+```
+
+GitHub Actions CI installs the package and runs pytest on Python 3.9 through 3.13. The workflow sets `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true` so JavaScript actions run under Node.js 24 on compatible GitHub runners.
 
 ## License
 
